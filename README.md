@@ -420,15 +420,3 @@ indistinguishable from here, and shouldn't be reported as the same thing.
 | Geocoding | Mapbox, or keyless Nominatim | Optional / automatic |
 | Sign OCR | Claude Opus 5 vision | Optional |
 | Basemap | OpenStreetMap via Leaflet | No token |
-
-## Not built
-
-- **Live meter occupancy or rates** — no public data exists. Out of scope by
-  design, and reported as a coverage gap rather than guessed at.
-- **Live open-spot detection** — not solvable with any dataset. The crowdsourced
-  feed is the substitute.
-- **Cross-street search** — needs a centerline SODA can't give us. `/nearby`
-  walks the street you're on and says so.
-- **Real push notifications** — the worker computes and fires them; delivery is a
-  `deliver` callback with no APNs/FCM wired up. In the browser they surface as
-  the countdown on the spot card.
