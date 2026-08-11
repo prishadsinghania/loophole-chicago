@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
+<title>Loophole — free parking, Chicago</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0d10'/><circle cx='16' cy='16' r='7' fill='%233ddc84'/></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<!-- The map is the app. Everything else floats on top of it. -->
+<div id="map" aria-label="Map of nearby parking legality"></div>
+
+<!-- ─────────────── status card: the one-line answer, always at the top ─────── -->
+<header id="statusCard" class="card status" data-band="idle" role="status" aria-live="polite">
+  <button id="statusMain" class="status-main" type="button" aria-expanded="false">
+    <span id="statusDot" class="dot"></span>
+    <span class="status-text">
+      <span id="statusHeadline" class="headline">Finding you&hellip;</span>
+      <span id="statusSub" class="sub">Chicago only. Everywhere else, you're on your own.</span>
+    </span>
+    <span id="statusChevron" class="chevron" aria-hidden="true"></span>
+  </button>
+  <button id="scanBtn" class="icon-btn camera" type="button" title="Read the sign" aria-label="Scan a parking sign">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg>
+  </button>
+  <input type="file" id="signFile" accept="image/*" capture="environment" hidden>
+</header>
+
+<!-- ─────────────── address search (the way in with no geolocation) ─────────── -->
+<form id="searchBar" class="card searchbar" hidden>
+  <input type="text" id="searchInput" placeholder="1234 N Wells St" autocomplete="off"
+         autocapitalize="words" enterkeyhint="search" aria-label="Search an address">
+  <button type="submit" class="go">Check</button>
+  <button type="button" id="searchClose" class="x" aria-label="Close search">✕</button>
+</form>
+
+<!-- ─────────────── map controls ────────────────────────────────────────────── -->
+<div class="map-controls">
+  <button id="searchBtn" class="icon-btn round" type="button" title="Search an address" aria-label="Search an address">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+  </button>
+  <button id="locateBtn" class="icon-btn round" type="button" title="Recenter on me" aria-label="Recenter on me">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+  </button>
+  <button id="feedBtn" class="icon-btn round" type="button" title="Show the spot feed"
+          aria-pressed="false" aria-label="Toggle the crowdsourced spot feed">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+    <span id="feedCount" class="badge-count" hidden>0</span>
+  </button>
+</div>
+
+<div id="legend" class="legend" hidden>
+  <span><i class="sw green"></i>legal</span>
+  <span><i class="sw yellow"></i>soon / unsure</span>
+  <span><i class="sw red"></i>zoned</span>
+  <span class="legend-note">nearby blocks: permit zones only</span>
+</div>
+
+<!-- ─────────────── bottom: saved spot + the one primary action ─────────────── -->
+<footer class="dock">
+  <div id="spotCard" class="card spot" hidden role="button" tabindex="0">
+    <span class="spot-icon" aria-hidden="true">🚗</span>
+    <span class="spot-text">
+      <span id="spotWhere" class="spot-where"></span>
+      <span id="spotWhen" class="spot-when"></span>
+    </span>
+    <span id="spotCountdown" class="countdown"></span>
+  </div>
+
+  <div class="actions">
+    <button id="parkBtn" class="primary" type="button">Park Here</button>
+    <button id="feedPostBtn" class="secondary" type="button" title="Tell everyone">Leaving&hellip;</button>
+  </div>
+</footer>
+
+<!-- ─────────────── detail sheet (tap the status card) ──────────────────────── -->
+<div id="scrim" class="scrim" hidden></div>
+<section id="sheet" class="sheet" aria-hidden="true" aria-label="Full restriction detail">
+  <div class="grabber" id="sheetGrab"></div>
+  <div id="sheetBody" class="sheet-body"></div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

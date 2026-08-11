@@ -1,0 +1,17 @@
+{
+  "name": "loophole",
+  "version": "0.2.0",
+  "description": "Chicago parking legality by block face: permit zones, street cleaning, street closures, and sign OCR.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "sync": "node src/sync.js",
+    "start": "node src/server.js",
+    "notify": "node src/notify.js --once",
+    "test": "node test/sign-roundtrip.mjs && node test/closures-and-override.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0"
+  },
+  "comment": "The only dependency is the Anthropic SDK, used solely by src/sign.js for photo OCR. It is lazy-loaded, so `npm start` works with zero installs — every endpoint except POST /api/v1/sign functions without it."
+}
